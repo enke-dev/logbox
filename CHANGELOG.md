@@ -1,5 +1,7 @@
 # @enke.dev/logbox
 
+## [0.0.9](https://github.com/enke-dev/logbox/compare/0.0.8...0.0.9) (2026-12-10)
+
 ## [0.0.8](https://github.com/enke-dev/logbox/compare/0.0.7...0.0.8) (2026-10-27)
 
 ## [0.0.7](https://github.com/enke-dev/logbox/compare/0.0.6...0.0.7) (2026-09-14)
