@@ -16,6 +16,7 @@ import {
   setScrollRegion,
 } from '../render/ansi.js';
 import { boxHeight, renderBox, renderPlain } from '../render/box.js';
+import { forwardSignal } from './tree.js';
 
 /** Redraws are coalesced over this window, in milliseconds. */
 const REDRAW_DELAY = 8;
@@ -107,9 +108,8 @@ export function runWithBox(command: string[], config: LogboxConfig): Promise<num
     stdout.write(`${RESET_SCROLL_REGION}${cursorTo(size().rows)}\n`);
   };
 
-  // hand signals down, the child decides when to go away
   const signals = ['SIGINT', 'SIGTERM', 'SIGHUP'] as const;
-  signals.forEach(signal => process.on(signal, () => child.kill(signal)));
+  signals.forEach(signal => process.on(signal, () => forwardSignal(child, signal)));
   process.on('exit', cleanup);
 
   return new Promise<number>((resolve, reject) => {

@@ -45,7 +45,13 @@ The box lives in terminal lines that are reserved by shrinking the scroll region
 Without a TTY (pipes, CI logs) there is nothing to pin the box to, so the content is printed once up
 front as a flat list and the child inherits stdio directly.
 
-Signals (`SIGINT`, `SIGTERM`, `SIGHUP`) are handed down to the child, which decides when to go away.
+Signals (`SIGINT`, `SIGTERM`, `SIGHUP`) are handed down to the child, which decides when to go
+away. A `SIGTERM` or `SIGHUP` reaches the processes that were below the child as well, once the
+child is gone (not on Windows): a runner in between may end without passing it on, e.g.
+`bun run --parallel`, which would leave its scripts running. A runner passing it on gets them out
+first, so nothing is signalled twice. The processes below are read with `ps` when the signal comes
+in; without `ps`, logbox warns and signals the child only. A signal sent to the whole process group
+(e.g. a closed terminal) reaches a script still shutting down once more when its runner ends.
 logbox exits with the child's exit code, so it stays transparent in scripts.
 
 ## Configuration
