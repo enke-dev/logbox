@@ -1,5 +1,11 @@
 # @enke.dev/logbox
 
+## [0.0.10](https://github.com/enke-dev/logbox/compare/0.0.9...0.0.10) (2026-12-16)
+
+### Bug Fixes
+
+* stop everything below the child on TERM and HUP ([db94c2c](https://github.com/enke-dev/logbox/commit/db94c2c70ba2ec8f97e0902d7aa3e855d10b843c))
+
 ## [0.0.9](https://github.com/enke-dev/logbox/compare/0.0.8...0.0.9) (2026-12-10)
 
 ## [0.0.8](https://github.com/enke-dev/logbox/compare/0.0.7...0.0.8) (2026-10-27)
